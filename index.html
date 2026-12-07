@@ -81,18 +81,35 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 <style>
 .gal{background:var(--card);border-bottom:1px solid var(--line)}
 .gal h2{font-size:clamp(26px,3vw,36px);font-weight:500}
-.gal p{margin:8px 0 20px;max-width:70ch;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.gi{display:grid;gap:8px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px}
-.gi img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:8px;display:block}
-.gi span{font-size:15px;font-weight:500}
-.gi:hover{border-color:var(--y)}
+.gal>.wrap>p{margin:8px 0 22px;max-width:72ch;color:var(--mute)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid}
+.dhead{padding:14px 16px 10px}
+.dhead h3{font-size:18px;font-weight:700}
+.dhead p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#e9e9e9}
+.strip::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative;cursor:zoom-in}
+.slide img{width:100%;aspect-ratio:617/655;object-fit:contain;object-position:top;display:block;background:#fff}
+.dfoot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.dfoot .lbl{flex:1;font-size:14px;font-weight:500}
+.dfoot .ct{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.nb:hover{background:var(--y);color:#111;border-color:var(--y)}
+.nb:disabled{opacity:.3;cursor:default;background:var(--bg);color:var(--ink)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:56px 12px 70px}
+.lb.on{display:flex}
+.lb img{max-width:min(1100px,100%);max-height:100%;border-radius:8px;background:#fff}
+.lb .cap{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:15px}
+.lb .x,.lb .pv,.lb .nx{position:fixed;width:48px;height:48px;border-radius:50%;border:0;background:#FFC000;color:#111;font-size:22px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
 </style>
 <section id="dashboards" class="gal band"><div class="wrap">
 <h2>Dashboards que eu construí</h2>
-<p>Prints reais dos meus painéis. Nos de clientes, troquei os números por valores aleatórios e escondi nomes e logos, por confidencialidade: o desenho é real, os dados não. Clique para ampliar.</p>
-<div class="grid"><a class="gi" href="shot-rp.jpg"><img src="shot-rp.jpg" alt="Marca internacional · overview mensal em inglês"><span>Marca internacional · overview mensal em inglês</span></a><a class="gi" href="shot-komo.jpg"><img src="shot-komo.jpg" alt="E-commerce de bem-estar · receita e funil"><span>E-commerce de bem-estar · receita e funil</span></a><a class="gi" href="shot-asper.jpg"><img src="shot-asper.jpg" alt="Tecnologia B2B · GA4 e leads por produto"><span>Tecnologia B2B · GA4 e leads por produto</span></a><a class="gi" href="shot-mm.jpg"><img src="shot-mm.jpg" alt="Meio & Mensagem · audiência semanal"><span>Meio & Mensagem · audiência semanal</span></a><a class="gi" href="shot-ooh.jpg"><img src="shot-ooh.jpg" alt="Mídia OOH · do QR code ao pedido"><span>Mídia OOH · do QR code ao pedido</span></a><a class="gi" href="shot-app.jpg"><img src="shot-app.jpg" alt="App de resultados orgânicos feito com IA"><span>App de resultados orgânicos feito com IA</span></a><a class="gi" href="shot-idm.jpg"><img src="shot-idm.jpg" alt="Instituto David Miranda · iDM em Números"><span>Instituto David Miranda · iDM em Números</span></a></div>
+<p>Prints reais dos meus painéis, com várias páginas de cada um. Use as setas para passar as páginas e clique na imagem para ampliar. Nos painéis de clientes, troquei os números por valores aleatórios e escondi nomes e logos: o desenho é real, os dados não.</p>
+<div class="dgrid" id="dgrid"></div>
 </div></section>
+<div class="lb" id="lb" role="dialog" aria-label="Página do dashboard ampliada"><button class="x" id="lbx" aria-label="Fechar">×</button><button class="pv" id="lbp" aria-label="Anterior">‹</button><img id="lbi" alt=""><button class="nx" id="lbn" aria-label="Próxima">›</button><div class="cap" id="lbc"></div></div>
 <style>
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--line)}
 .case h2{font-size:clamp(26px,3vw,36px);font-weight:500}
@@ -135,7 +152,7 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 <div class="tags"><span>Looker Studio</span><span>GA4</span><span>Google Sheets</span><span>Apps Script</span><span>Claude</span><span>WordPress</span></div>
 <p style="margin-top:12px"><a href="https://institutodavidmiranda.org/relatorios/">Ver o hub de painéis</a> · <a href="https://institutodavidmiranda.org/idm-em-numeros/">iDM em Números</a></p>
 </div>
-<figure class="shot"><a href="shot-idm.jpg"><img src="shot-idm.jpg" alt="iDM em Números, painel público" loading="lazy"></a><figcaption>Print real do iDM em Números, página pública que atualiza sozinha.</figcaption></figure></article>
+<figure class="shot"><a href="p-idm-1.jpg"><img src="p-idm-1.jpg" alt="iDM em Números, painel público" loading="lazy"></a><figcaption>Print real do iDM em Números, página pública que atualiza sozinha.</figcaption></figure></article>
 
 <article class="case"><div>
 <h2>Captação do Prêmio David Miranda: de 10 mil para 94 mil visitas</h2>
@@ -157,7 +174,7 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 <ul><li>Tipo de leitura que entrego: o CPM sobe na Black Friday e as impressões caem, mas os leads crescem com custo menor, e eu mostro qual campanha explica isso</li><li>Google Trends por estado cruzado com a origem dos leads</li><li>Teste de público por classe social</li></ul>
 <div class="tags"><span>Looker Studio</span><span>Meta</span><span>Google PMax</span><span>YouTube</span><span>TikTok</span><span>Pinterest</span><span>Inglês</span></div>
 </div>
-<figure class="shot"><a href="shot-rp.jpg"><img src="shot-rp.jpg" alt="Dashboard overview de marca internacional" loading="lazy"></a><figcaption>Print real do dashboard que eu construí, com números trocados e marca escondida por confidencialidade.</figcaption></figure></article>
+<figure class="shot"><a href="p-rp-1.jpg"><img src="p-rp-1.jpg" alt="Dashboard overview de marca internacional" loading="lazy"></a><figcaption>Print real do dashboard que eu construí, com números trocados e marca escondida por confidencialidade.</figcaption></figure></article>
 
 <article class="case"><div>
 <h2>Mídia fora de casa que vira pedido no app</h2>
@@ -165,7 +182,7 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 <p>Como provar que uma tela no elevador ou no metrô vendeu? Desenhei a mensuração do QR code até o pedido no app de delivery: impacto estimado, scans, taxa de scan, pedidos, receita, custo por pedido e ROAS, com metas e recorte por veículo, ambiente, horário e recompra.</p>
 <div class="tags"><span>Looker Studio</span><span>OOH</span><span>QR code</span><span>Atribuição</span><span>Metas</span></div>
 </div>
-<figure class="shot"><a href="shot-ooh.jpg"><img src="shot-ooh.jpg" alt="Dashboard de mídia OOH até pedido" loading="lazy"></a><figcaption>Print real do layout que desenhei. Os dados deste painel já são ilustrativos.</figcaption></figure></article>
+<figure class="shot"><a href="p-ooh-1.jpg"><img src="p-ooh-1.jpg" alt="Dashboard de mídia OOH até pedido" loading="lazy"></a><figcaption>Print real do layout que desenhei. Os dados deste painel já são ilustrativos.</figcaption></figure></article>
 
 <article class="case"><div>
 <h2>Meio &amp; Mensagem: editorial, assinaturas e eventos</h2>
@@ -174,7 +191,7 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 <p>Também resolvi a passagem de UTMs entre a landing page e o domínio de inscrição, para a venda não aparecer como tráfego direto.</p>
 <div class="tags"><span>GA4</span><span>Looker Studio</span><span>UTMs cross-domain</span><span>Apps Script</span><span>Claude</span></div>
 </div>
-<figure class="shot"><a href="shot-mm.jpg"><img src="shot-mm.jpg" alt="Dashboard editorial da Meio & Mensagem" loading="lazy"></a><figcaption>Print real do dashboard que eu construí, com números trocados e marca escondida por confidencialidade.</figcaption></figure></article>
+<figure class="shot"><a href="p-mm-1.jpg"><img src="p-mm-1.jpg" alt="Dashboard editorial da Meio & Mensagem" loading="lazy"></a><figcaption>Print real do dashboard que eu construí, com números trocados e marca escondida por confidencialidade.</figcaption></figure></article>
 
 <article class="case"><div>
 <h2>E-commerce e bem-estar: receita por semana e funil de compra</h2>
@@ -182,7 +199,7 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 <p>Painéis que unem GA4, Shopify e mídia paga para responder o que o dono pergunta toda segunda-feira: quanto vendemos, de onde veio e onde o funil travou. Os insights explicam o porquê, como a volta do produto principal ao estoque ou uma oferta que respondeu por metade da receita.</p>
 <div class="tags"><span>GA4</span><span>Shopify</span><span>Meta Ads</span><span>Google Ads</span><span>Looker Studio</span></div>
 </div>
-<figure class="shot"><a href="shot-komo.jpg"><img src="shot-komo.jpg" alt="Dashboard de e-commerce de bem-estar" loading="lazy"></a><figcaption>Print real do dashboard que eu construí, com números trocados e marca escondida por confidencialidade.</figcaption></figure></article>
+<figure class="shot"><a href="p-komo-1.jpg"><img src="p-komo-1.jpg" alt="Dashboard de e-commerce de bem-estar" loading="lazy"></a><figcaption>Print real do dashboard que eu construí, com números trocados e marca escondida por confidencialidade.</figcaption></figure></article>
 
 <article class="case"><div>
 <h2>Tecnologia B2B: leads por produto e um app de resultados orgânicos</h2>
@@ -190,7 +207,7 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 <p>Criei eventos de lead por produto no GA4 para separar quem pede demonstração de cada solução, e cruzei com campanhas de busca, PMax, Demand Gen e LinkedIn. Para o orgânico, construí com IA um app web que junta Instagram, LinkedIn e blog, gera PDF, envia por e-mail e guarda a análise escrita de cada mês.</p>
 <div class="tags"><span>GA4 eventos custom</span><span>LinkedIn Ads</span><span>Google Ads</span><span>Claude Code</span><span>Vercel</span></div>
 </div>
-<figure class="shot"><a href="shot-asper.jpg"><img src="shot-asper.jpg" alt="Dashboard GA4 de empresa B2B" loading="lazy"></a><a href="shot-app.jpg"><img src="shot-app.jpg" alt="App de resultados orgânicos feito com IA" loading="lazy"></a><figcaption>Prints reais: o dashboard no Looker Studio e o app web que criei com IA. Números trocados e marca escondida.</figcaption></figure></article>
+<figure class="shot"><a href="p-asper-1.jpg"><img src="p-asper-1.jpg" alt="Dashboard GA4 de empresa B2B" loading="lazy"></a><a href="p-app-1.jpg"><img src="p-app-1.jpg" alt="App de resultados orgânicos feito com IA" loading="lazy"></a><figcaption>Prints reais: o dashboard no Looker Studio e o app web que criei com IA. Números trocados e marca escondida.</figcaption></figure></article>
 </main>
 
 <style>
@@ -238,6 +255,29 @@ svg text{font:13px "DM Sans",sans-serif;fill:#333;paint-order:stroke;stroke:#fff
 
 <script>
 {
+
+const D=[
+{t:'Marca internacional · suíte de relatórios em inglês',d:'Painel geral, projetado vs realizado, acumulado do ano e painéis por objetivo e plataforma.',p:[['rp-1','Overview do mês'],['rp-2','Projection vs Realized'],['rp-3','Year Projection x YTD'],['rp-4','Branding · overview com evolução mensal'],['rp-5','Leads Meta Ads · público, região e criativos']]},
+{t:'Tecnologia B2B · GA4, mídia e blog',d:'Eventos de lead por produto, canais, Meta Ads com criativos e audiência do blog.',p:[['asper-1','Visão geral do site'],['asper-2','Meta Ads · KPIs e criativos'],['asper-3','Blog · sessões por dia e por hora']]},
+{t:'App de resultados orgânicos feito com IA',d:'Web app que junta Instagram, LinkedIn e blog, gera PDF e envia por e-mail.',p:[['app-1','Visão geral'],['app-2','Instagram · métricas e evolução de seguidores']]},
+{t:'Mídia OOH até o pedido no app',d:'Do QR code na tela ao pedido: funil, veículos, ambientes, horários e público.',p:[['ooh-1','Visão geral e funil'],['ooh-2','Veículos, mix por ambiente, horários e público']]},
+{t:'Meio & Mensagem · editorial e mídia',d:'Audiência semanal sem coberturas patrocinadas e projeção vs realizado de mídia.',p:[['mm-1','Pageviews · big numbers semanais'],['mm-2','Institucional · projeção vs realizado de views']]},
+{t:'E-commerce de bem-estar',d:'Aquisição, receita, conversão, funil e público em uma página.',p:[['komo-1','Visão geral']]},
+{t:'Instituto David Miranda · iDM em Números',d:'Página pública que atualiza sozinha a partir de uma planilha.',p:[['idm-1','Gestão de projetos ano a ano']]}];
+const G=document.getElementById('dgrid');
+G.innerHTML=D.map((x,i)=>`<article class="dcard"><div class="dhead"><h3>${x.t}</h3><p>${x.d}</p></div><div class="strip" id="st${i}">${x.p.map((p,j)=>`<figure class="slide" data-i="${i}" data-j="${j}"><img src="p-${p[0]}.jpg" alt="${p[1]}" loading="lazy"></figure>`).join('')}</div><div class="dfoot"><button class="nb" data-i="${i}" data-d="-1" aria-label="Página anterior">‹</button><span class="lbl" id="lb${i}">${x.p[0][1]}</span><span class="ct" id="ct${i}">1 / ${x.p.length}</span><button class="nb" data-i="${i}" data-d="1" aria-label="Próxima página">›</button></div></article>`).join('');
+const cur=i=>{const s=document.getElementById('st'+i);return Math.round(s.scrollLeft/s.clientWidth)};
+const upd=i=>{const j=cur(i),n=D[i].p.length;document.getElementById('lb'+i).textContent=D[i].p[j][1];document.getElementById('ct'+i).textContent=(j+1)+' / '+n;G.querySelectorAll(`.nb[data-i="${i}"]`).forEach(b=>b.disabled=(b.dataset.d<0&&j==0)||(b.dataset.d>0&&j==n-1))};
+D.forEach((x,i)=>{const s=document.getElementById('st'+i);s.addEventListener('scroll',()=>upd(i),{passive:true});upd(i)});
+G.addEventListener('click',e=>{const b=e.target.closest('.nb');if(b){const i=+b.dataset.i,s=document.getElementById('st'+i);s.scrollTo({left:(cur(i)+ +b.dataset.d)*s.clientWidth,behavior:'smooth'});return}const f=e.target.closest('.slide');if(f)openLb(+f.dataset.i,+f.dataset.j)});
+const lb=document.getElementById('lb');let li=0,lj=0;
+const showLb=()=>{const p=D[li].p[lj];document.getElementById('lbi').src='p-'+p[0]+'.jpg';document.getElementById('lbi').alt=p[1];document.getElementById('lbc').textContent=D[li].t+' · '+p[1]+' ('+(lj+1)+'/'+D[li].p.length+')'};
+const openLb=(i,j)=>{li=i;lj=j;showLb();lb.classList.add('on')};
+const mv=d=>{lj=(lj+d+D[li].p.length)%D[li].p.length;showLb()};
+document.getElementById('lbx').onclick=()=>lb.classList.remove('on');
+document.getElementById('lbp').onclick=()=>mv(-1);document.getElementById('lbn').onclick=()=>mv(1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')lb.classList.remove('on');if(e.key=='ArrowRight')mv(1);if(e.key=='ArrowLeft')mv(-1)});
 const fmt=n=>n.toLocaleString('pt-BR');
 const rows=(id,data,color,max)=>{const m=max||Math.max(...data.map(d=>d[1]));document.getElementById(id).innerHTML=data.map(d=>`<div class="row"><span>${d[0]}</span><div class="b" style="width:${Math.max(2,d[1]/m*100)}%;background:${d[2]||color}"></div><span class="v">${d[3]||fmt(d[1])}</span></div>`).join('')};
 rows('pre',[['Impressões',1538820,null,'1,54 mi'],['Visitas ao site',93784],['Usuários únicos',29304],['Inscritos',600],['Presentes na premiação',500]],'#111',1538820);
